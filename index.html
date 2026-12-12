@@ -4,268 +4,342 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Viko_Lashes — Наращивание ресниц</title>
+<title>Viko_Lashes ♡</title>
 
 <style>
+:root {
+  --purple: #713d83;
+  --dark: #392044;
+  --lilac: #ead4f1;
+  --light: #fff7ff;
+  --pink: #f5d9ed;
+  --accent: #a66bb5;
+}
+
 * {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-:root {
-  --pink: #f5e8f4;
-  --lilac: #e9dcf3;
-  --dark: #55445f;
-  --accent: #a47eaf;
-  --white: #fffaff;
-}
-
-html {
   scroll-behavior: smooth;
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background: #fcf8fd;
+  margin: 0;
   color: var(--dark);
-  line-height: 1.6;
+  font-family: Georgia, serif;
+  background:
+    radial-gradient(circle at 10% 10%, #f5d8f2, transparent 35%),
+    linear-gradient(180deg, #f8eafa, #fff7ff 45%, #eedbf4);
 }
 
 header {
-  background: var(--pink);
-  padding: 16px 12px;
   text-align: center;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  box-shadow: 0 3px 12px #8d71951c;
+  padding: 25px 12px 15px;
 }
 
 .logo {
-  font-size: 25px;
-  font-weight: bold;
-  letter-spacing: 2px;
+  font-size: clamp(34px, 8vw, 55px);
+  color: var(--purple);
+  font-style: italic;
+  text-shadow: 0 2px 12px #d9a8e7;
 }
 
 nav {
-  margin-top: 10px;
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 8px;
+  margin-top: 17px;
 }
 
 nav a {
-  color: var(--dark);
   text-decoration: none;
-  font-size: 13px;
+  color: var(--dark);
+  background: #e8cbed;
+  padding: 10px 15px;
+  border-radius: 25px;
+  font-size: 14px;
+}
+
+nav a:hover {
+  background: #d7a9e1;
 }
 
 section {
-  padding: 42px 18px;
-  max-width: 900px;
+  padding: 38px 17px;
+  max-width: 1050px;
   margin: auto;
 }
 
 h2 {
+  color: var(--purple);
   text-align: center;
-  margin-bottom: 23px;
-  color: #866994;
+  font-size: clamp(27px, 6vw, 38px);
+  font-style: italic;
+  margin: 0 0 24px;
 }
 
 .hero {
-  background: linear-gradient(145deg, #f5e8f4, #e9dcf3);
-  padding: 38px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  min-height: 390px;
+  flex-wrap: wrap;
   text-align: center;
-  border-radius: 0 0 35px 35px;
+}
+
+.hero-text {
+  flex: 1 1 280px;
 }
 
 .hero h1 {
-  font-size: 32px;
-  margin-bottom: 10px;
+  color: var(--purple);
+  font-size: clamp(34px, 7vw, 52px);
+  font-style: italic;
+  margin-bottom: 12px;
 }
 
 .hero p {
-  font-size: 16px;
+  font-size: 19px;
 }
 
 .pony {
-  width: 190px;
-  max-width: 75%;
-  max-height: 230px;
-  object-fit: contain;
-  display: block;
-  margin: 20px auto 0;
-  border-radius: 22px;
+  flex: 1 1 280px;
+  max-width: 420px;
 }
 
-.btn {
+.pony img {
+  width: 100%;
+  max-height: 390px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 15px #b77bc5);
+}
+
+.button {
   display: inline-block;
-  margin-top: 20px;
-  padding: 13px 25px;
-  background: var(--accent);
+  background: linear-gradient(135deg, #a76ab5, #754087);
   color: white;
   text-decoration: none;
   border: none;
-  border-radius: 25px;
+  border-radius: 30px;
+  padding: 13px 25px;
+  font-size: 16px;
   cursor: pointer;
-  font-size: 15px;
+  margin-top: 12px;
+}
+
+.button:hover {
+  opacity: .88;
+}
+
+.card {
+  background: rgba(255, 248, 255, .88);
+  border: 2px solid #e6c4ed;
+  border-radius: 25px;
+  padding: 22px;
+  box-shadow: 0 7px 20px #a66bb51c;
 }
 
 .about {
-  text-align: center;
-}
-
-.price-image,
-.promo-image {
-  display: block;
-  width: 100%;
-  max-width: 650px;
-  height: auto;
-  margin: 0 auto;
-  border-radius: 20px;
-  box-shadow: 0 5px 20px #80618c18;
-}
-
-.gallery {
-  position: relative;
-  max-width: 520px;
+  max-width: 750px;
   margin: auto;
   text-align: center;
+  line-height: 1.7;
+  font-size: 17px;
 }
 
-.gallery-frame {
-  overflow: hidden;
-  border-radius: 20px;
-  background: var(--pink);
+.price-grid,
+.promo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
 }
 
-.gallery-frame img {
-  display: block;
-  width: 100%;
-  height: 390px;
-  object-fit: cover;
-  transition: opacity .5s;
-}
-
-.gallery-controls {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 20px;
-  margin-top: 14px;
-}
-
-.gallery-controls button {
-  border: none;
-  background: var(--lilac);
-  color: var(--dark);
-  border-radius: 50%;
-  width: 42px;
-  height: 42px;
-  font-size: 22px;
-  cursor: pointer;
-}
-
-.gallery-counter {
-  font-size: 14px;
-}
-
-.booking {
-  background: var(--pink);
+.price-card {
+  position: relative;
+  background: linear-gradient(145deg, #fffaff, #f0d9f5);
+  border: 2px solid #d9b2e3;
   border-radius: 22px;
+  padding: 20px;
+  box-shadow: 0 6px 15px #89539a20;
+}
+
+.price-card h3 {
+  color: var(--purple);
+  text-align: center;
+  font-size: 22px;
+  margin-top: 0;
+}
+
+.price-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px dashed #c99bd5;
+  font-size: 16px;
+}
+
+.price-line strong {
+  color: var(--purple);
+  white-space: nowrap;
+}
+
+.small-note {
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+  margin-top: 16px;
+}
+
+.promo-card {
+  text-align: center;
+  background: linear-gradient(145deg, #f8e8fa, #e7c9ef);
+  border: 2px solid #d5a9df;
+  border-radius: 25px;
   padding: 22px;
 }
 
-.booking label {
+.promo-card .symbol {
+  font-size: 35px;
+}
+
+.promo-card h3 {
+  color: var(--purple);
+  font-size: 21px;
+}
+
+.promo-card p {
+  line-height: 1.6;
+}
+
+.gallery {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.gallery img {
+  width: min(72%, 600px);
+  height: 330px;
+  object-fit: cover;
+  border-radius: 25px;
+  border: 4px solid white;
+  box-shadow: 0 5px 20px #74408030;
+  transition: opacity .3s;
+}
+
+.gallery-btn {
+  border: none;
+  background: #dfbce9;
+  color: var(--purple);
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  font-size: 25px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.gallery-count {
+  text-align: center;
+  margin-top: 14px;
+  color: var(--purple);
+}
+
+.booking-card {
+  max-width: 650px;
+  margin: auto;
+}
+
+label {
   display: block;
-  margin-top: 15px;
-  margin-bottom: 5px;
+  margin: 13px 0 6px;
+  font-weight: bold;
 }
 
 input, select {
   width: 100%;
   padding: 13px;
-  border: 1px solid #d7c1df;
-  border-radius: 11px;
-  background: var(--white);
+  border: 1px solid #d7b0df;
+  border-radius: 13px;
+  background: #fffaff;
   color: var(--dark);
-  font-size: 15px;
+  font-size: 16px;
 }
 
-.slots {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  margin-top: 12px;
+input:focus, select:focus {
+  outline: 2px solid #c18bd0;
 }
 
-.slot {
-  padding: 13px 5px;
-  border-radius: 10px;
-  border: 1px solid #b99ac5;
-  background: var(--white);
-  color: var(--dark);
-  cursor: pointer;
-  font-size: 15px;
+.booking-card button {
+  width: 100%;
 }
 
-.slot.selected {
-  background: var(--accent);
-  color: white;
-}
-
-.slot.busy {
-  background: #e5dce8;
-  color: #95879b;
-  cursor: not-allowed;
-  text-decoration: line-through;
-}
-
-.slot:disabled {
-  opacity: 1;
-}
-
-#slotMessage,
-#formMessage {
-  margin-top: 12px;
+.notice {
   font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+  margin-top: 14px;
 }
 
-#submitBtn:disabled {
-  opacity: .5;
-  cursor: not-allowed;
+#bookingStatus {
+  text-align: center;
+  color: var(--purple);
+  font-weight: bold;
+  line-height: 1.5;
 }
 
 .contacts {
   text-align: center;
+  line-height: 2.2;
 }
 
 .contacts a {
-  color: #866994;
-  display: block;
-  margin: 12px;
+  color: var(--purple);
+  text-decoration: none;
+  font-weight: bold;
+  margin: 0 8px;
 }
 
 footer {
   text-align: center;
-  background: var(--pink);
-  padding: 20px;
-  font-size: 13px;
+  padding: 22px;
+  background: #e5c3ed;
+  color: var(--purple);
 }
 
-@media (max-width: 450px) {
-  .hero h1 {
-    font-size: 27px;
+.decor {
+  color: #b47bc0;
+  font-size: 20px;
+  text-align: center;
+  margin: 12px;
+}
+
+@media(max-width: 600px) {
+  section {
+    padding: 30px 13px;
   }
 
-  .gallery-frame img {
-    height: 300px;
+  .hero {
+    min-height: auto;
   }
 
-  nav {
-    gap: 9px;
+  .pony img {
+    max-height: 310px;
+  }
+
+  .gallery img {
+    height: 230px;
+  }
+
+  .gallery {
+    gap: 6px;
+  }
+
+  .gallery-btn {
+    width: 38px;
+    height: 38px;
   }
 }
 </style>
@@ -274,142 +348,209 @@ footer {
 <body>
 
 <header>
-  <div class="logo">Viko_Lashes</div>
+  <div class="logo">Viko_Lashes ♡</div>
   <nav>
     <a href="#about">Обо мне</a>
     <a href="#price">Прайс</a>
     <a href="#promos">Акции</a>
-    <a href="#gallery">Работы</a>
+    <a href="#works">Работы</a>
     <a href="#booking">Запись</a>
     <a href="#contacts">Контакты</a>
   </nav>
 </header>
 
-<div class="hero">
-  <h1>Твоя красота — в деталях</h1>
-  <p>Подчеркни свою красоту вместе с Viko_Lashes</p>
-  <a href="#booking" class="btn">Записаться</a>
-  <img class="pony"
-    src="https://i.postimg.cc/kgLYS2zx/IMG-7282.jpg"
-    alt="Пони Viko Lashes">
-</div>
+<section class="hero">
+  <div class="hero-text">
+    <h1>Твоя красота — в деталях ♡</h1>
+    <p>Подчеркни свою красоту вместе с Viko_Lashes</p>
+    <a class="button" href="#booking">Записаться ♡</a>
+  </div>
 
-<section id="about" class="about">
-  <h2>Обо мне</h2>
-  <p>
+  <div class="pony">
+    <img
+      src="https://i.postimg.cc/kgLYS2zx/IMG-7282.jpg"
+      alt="Пони Viko_Lashes">
+  </div>
+</section>
+
+<div class="decor">♡ ✧ ♡ ✧ ♡</div>
+
+<section id="about">
+  <h2>♡ Обо мне ♡</h2>
+  <div class="card about">
     Привет! Я мастер по наращиванию ресниц.
+    <br>
     Помогу подобрать эффект, который подчеркнёт
     твою естественную красоту.
-  </p>
+    <div class="decor">✧ ♡ ✧</div>
+  </div>
 </section>
 
 <section id="price">
-  <h2>Прайс</h2>
-  <img class="price-image"
-    src="https://i.postimg.cc/DZngQLgS/IMG-7274.jpg"
-    alt="Актуальный прайс Viko Lashes">
-</section>
+  <h2>♡ Прайс ♡</h2>
 
-<section id="promos">
-  <h2>Акции</h2>
-  <img class="promo-image"
-    src="https://i.postimg.cc/pr1Jt7tP/IMG-7275.jpg"
-    alt="Акции Viko Lashes">
-</section>
+  <div class="price-grid">
+    <div class="price-card">
+      <h3>✧ Наращивание ✧</h3>
 
-<section id="gallery">
-  <h2>Мои работы</h2>
-
-  <div class="gallery">
-    <div class="gallery-frame">
-      <a id="galleryLink"
-         href="images/IMG_7044.jpeg"
-         target="_blank">
-        <img id="galleryPhoto"
-          src="images/IMG_7044.jpeg"
-          alt="Работа мастера Viko Lashes">
-      </a>
+      <div class="price-line">
+        <span>Классика</span><strong>1000 ₽</strong>
+      </div>
+      <div class="price-line">
+        <span>1.5D</span><strong>1100 ₽</strong>
+      </div>
+      <div class="price-line">
+        <span>2D</span><strong>1300 ₽</strong>
+      </div>
+      <div class="price-line">
+        <span>3D</span><strong>1500 ₽</strong>
+      </div>
+      <div class="price-line">
+        <span>Мокрый эффект</span><strong>1400 ₽</strong>
+      </div>
     </div>
 
-    <div class="gallery-controls">
-      <button type="button" id="prevPhoto"
-        aria-label="Предыдущее фото">‹</button>
-      <span class="gallery-counter" id="galleryCounter">1 / 5</span>
-      <button type="button" id="nextPhoto"
-        aria-label="Следующее фото">›</button>
+    <div class="price-card">
+      <h3>✧ Дополнительно ✧</h3>
+
+      <div class="price-line">
+        <span>L / M изгиб</span><strong>+100 ₽</strong>
+      </div>
+      <div class="price-line">
+        <span>Снятие чужого мастера</span><strong>200 ₽</strong>
+      </div>
+
+      <p class="small-note">
+        Снятие моих ресниц при последующем
+        наращивании — бесплатно ♡
+      </p>
     </div>
   </div>
 </section>
 
+<section id="promos">
+  <h2>♡ Акции ♡</h2>
+
+  <div class="promo-grid">
+    <div class="promo-card">
+      <div class="symbol">🎀</div>
+      <h3>Первый визит</h3>
+      <p>Скидка 10% на первое посещение.</p>
+    </div>
+
+    <div class="promo-card">
+      <div class="symbol">♡</div>
+      <h3>Приведи подругу</h3>
+      <p>Скидка 10% за рекомендацию.</p>
+    </div>
+
+    <div class="promo-card">
+      <div class="symbol">✨</div>
+      <h3>Фото-отзыв</h3>
+      <p>Оставь фото-отзыв с отметкой и получи скидку 5%.</p>
+    </div>
+
+    <div class="promo-card">
+      <div class="symbol">🎂</div>
+      <h3>День рождения</h3>
+      <p>Праздничная скидка в течение 3 дней до и после дня рождения.</p>
+    </div>
+  </div>
+</section>
+
+<section id="works">
+  <h2>♡ Мои работы ♡</h2>
+
+  <div class="gallery">
+    <button class="gallery-btn" onclick="changePhoto(-1)" aria-label="Предыдущее фото">‹</button>
+
+    <img id="workPhoto"
+      src="images/IMG_7044.jpeg"
+      alt="Работа мастера Viko_Lashes">
+
+    <button class="gallery-btn" onclick="changePhoto(1)" aria-label="Следующее фото">›</button>
+  </div>
+
+  <div class="gallery-count" id="photoCount">1 / 5</div>
+  <div class="decor">♡ ✧ ♡ ✧ ♡</div>
+</section>
+
 <section id="booking">
-  <h2>Онлайн-запись</h2>
+  <h2>♡ Онлайн-запись ♡</h2>
 
-  <div class="booking">
-    <p>Выбери дату и посмотри свободное время.</p>
-
-    <label for="date">Дата записи</label>
-    <input type="date" id="date">
-
-    <div id="slotMessage">Сначала выбери дату.</div>
-    <div class="slots" id="slots"></div>
+  <div class="card booking-card">
+    <p style="text-align:center">
+      Выбери дату и свободное время ♡
+    </p>
 
     <form id="bookingForm"
       action="https://script.google.com/macros/s/AKfycbwQRkIftzZb61uif6tUYF40mGYbC6sgZsiF1lhV7CycR7xqp-vXSKH80CzThP9EfDT8fQ/exec"
       method="POST"
-      target="telegramFrame">
+      target="bookingFrame">
 
-      <label for="name">Твоё имя</label>
-      <input id="name" name="name" required
-        placeholder="Как тебя зовут?">
+      <label for="clientName">Твоё имя</label>
+      <input id="clientName" name="name" type="text"
+        placeholder="Как тебя зовут?" required>
 
-      <label for="phone">Номер телефона</label>
-      <input id="phone" name="phone" type="tel"
-        required placeholder="+7">
+      <label for="clientPhone">Номер телефона</label>
+      <input id="clientPhone" name="phone" type="tel"
+        placeholder="+7..." required>
 
       <label for="effect">Выбери эффект</label>
       <select id="effect" name="effect" required>
         <option value="">Выбрать эффект</option>
         <option>Классика</option>
-        <option>1,5D</option>
+        <option>1.5D</option>
         <option>2D</option>
         <option>3D</option>
         <option>Мокрый эффект</option>
       </select>
 
-      <input type="hidden" id="chosenDate" name="date">
-      <input type="hidden" id="chosenTime" name="time">
+      <label for="date">Дата записи</label>
+      <input id="date" name="date" type="date" required>
 
-      <button class="btn" type="submit"
-        id="submitBtn" disabled>
-        Записаться
+      <label for="time">Свободное время</label>
+      <select id="time" name="time" required>
+        <option value="">Сначала выбери дату</option>
+      </select>
+
+      <button class="button" type="submit">
+        Отправить заявку ♡
       </button>
-
-      <div id="formMessage"></div>
     </form>
 
-    <iframe name="telegramFrame" id="telegramFrame"
+    <iframe name="bookingFrame" id="bookingFrame"
       style="display:none"></iframe>
+
+    <p id="bookingStatus"></p>
+
+    <p class="notice">
+      После отправки заявки дождись подтверждения мастера.
+      Отправка формы сама по себе ещё не означает,
+      что запись подтверждена.
+    </p>
   </div>
 </section>
 
-<section id="contacts" class="contacts">
-  <h2>Контакты</h2>
-  <p>Буду рада видеть тебя!</p>
-  <a href="tel:+79590224743">+7 (959) 022-47-43</a>
-  <a href="https://t.me/viko_lashess" target="_blank">Telegram</a>
-  <a href="https://vk.ru/viko_lashess" target="_blank">ВКонтакте</a>
+<section id="contacts">
+  <h2>♡ Контакты ♡</h2>
+
+  <div class="card contacts">
+    Буду рада видеть тебя! ♡
+    <br>
+    <a href="tel:+79590224743">☎ +7 (959) 022-47-43</a>
+    <br>
+    <a href="https://t.me/viko_lashess" target="_blank">Telegram</a>
+    <a href="https://vk.ru/viko_lashess" target="_blank">ВКонтакте</a>
+  </div>
 </section>
 
 <footer>
-  © Viko_Lashes
+  © Viko_Lashes ♡
 </footer>
 
 <script>
-const SCRIPT_URL =
-"https://script.google.com/macros/s/AKfycbwQRkIftzZb61uif6tUYF40mGYbC6sgZsiF1lhV7CycR7xqp-vXSKH80CzThP9EfDT8fQ/exec";
-
-/* ФОТОГАЛЕРЕЯ */
-
+/* Галерея настоящих фотографий */
 const photos = [
   "images/IMG_7044.jpeg",
   "images/IMG_7045.jpeg",
@@ -418,45 +559,36 @@ const photos = [
   "images/IMG_7048.jpeg"
 ];
 
-let photoIndex = 0;
+let currentPhoto = 0;
 
-const galleryPhoto = document.getElementById("galleryPhoto");
-const galleryLink = document.getElementById("galleryLink");
-const galleryCounter = document.getElementById("galleryCounter");
+function showPhoto() {
+  const photo = document.getElementById("workPhoto");
+  photo.style.opacity = "0";
 
-function showPhoto(index) {
-  photoIndex = (index + photos.length) % photos.length;
-
-  galleryPhoto.style.opacity = "0";
-
-  setTimeout(function() {
-    galleryPhoto.src = photos[photoIndex];
-    galleryLink.href = photos[photoIndex];
-    galleryCounter.textContent =
-      (photoIndex + 1) + " / " + photos.length;
-    galleryPhoto.style.opacity = "1";
-  }, 250);
+  setTimeout(() => {
+    photo.src = photos[currentPhoto];
+    photo.style.opacity = "1";
+    document.getElementById("photoCount").textContent =
+      (currentPhoto + 1) + " / " + photos.length;
+  }, 150);
 }
 
-document.getElementById("prevPhoto").addEventListener("click", function() {
-  showPhoto(photoIndex - 1);
-});
+function changePhoto(direction) {
+  currentPhoto =
+    (currentPhoto + direction + photos.length) % photos.length;
+  showPhoto();
+}
 
-document.getElementById("nextPhoto").addEventListener("click", function() {
-  showPhoto(photoIndex + 1);
-});
-
-setInterval(function() {
-  showPhoto(photoIndex + 1);
-}, 4000);
+setInterval(() => changePhoto(1), 4000);
 
 
-/* КАЛЕНДАРЬ ЗАПИСИ */
+/* Расписание записи */
+const scriptUrl =
+  "https://script.google.com/macros/s/AKfycbwQRkIftzZb61uif6tUYF40mGYbC6sgZsiF1lhV7CycR7xqp-vXSKH80CzThP9EfDT8fQ/exec";
 
 const dateInput = document.getElementById("date");
-const slotsBlock = document.getElementById("slots");
-const slotMessage = document.getElementById("slotMessage");
-const submitBtn = document.getElementById("submitBtn");
+const timeSelect = document.getElementById("time");
+const statusText = document.getElementById("bookingStatus");
 
 const today = new Date();
 const localToday = new Date(
@@ -465,173 +597,100 @@ const localToday = new Date(
 
 dateInput.min = localToday;
 
-let selectedTime = "";
-let requestNumber = 0;
-
-function getTimes(date) {
+function getAllowedTimes(date) {
   const day = new Date(date + "T12:00:00").getDay();
 
-  if (day >= 1 && day <= 5) {
-    return ["14:00"];
+  if (day === 0 || day === 6) {
+    return ["10:00", "14:20"];
   }
 
-  return ["10:00", "14:20"];
+  return ["14:00"];
 }
 
-function showSlots(date) {
-  const currentRequest = ++requestNumber;
-
-  slotsBlock.innerHTML = "";
-  selectedTime = "";
-  submitBtn.disabled = true;
-
-  document.getElementById("chosenDate").value = "";
-  document.getElementById("chosenTime").value = "";
+function showTimes(busyBookings) {
+  const date = dateInput.value;
+  timeSelect.innerHTML = "";
 
   if (!date) {
-    slotMessage.textContent = "Сначала выбери дату.";
+    timeSelect.innerHTML =
+      '<option value="">Сначала выбери дату</option>';
     return;
   }
 
-  slotMessage.textContent = "Загружаем свободное время...";
+  const allowed = getAllowedTimes(date);
 
-  const callbackName = "bookingCallback" + currentRequest;
-  let finished = false;
+  const busy = (Array.isArray(busyBookings) ? busyBookings : [])
+    .filter(item => {
+      const bookingDate = item.date || item.day;
+      return bookingDate === date;
+    })
+    .map(item => item.time);
 
-  const script = document.createElement("script");
+  allowed.forEach(time => {
+    const option = document.createElement("option");
+    option.value = time;
 
-  const timeout = setTimeout(function() {
-    if (finished || currentRequest !== requestNumber) return;
-
-    finished = true;
-    delete window[callbackName];
-    script.remove();
-
-    slotMessage.textContent =
-      "Не удалось загрузить расписание. Попробуй выбрать дату ещё раз.";
-  }, 12000);
-
-  window[callbackName] = function(bookings) {
-    if (finished) return;
-
-    finished = true;
-    clearTimeout(timeout);
-    delete window[callbackName];
-
-    if (currentRequest !== requestNumber) return;
-
-    slotsBlock.innerHTML = "";
-
-    const times = getTimes(date);
-
-    times.forEach(function(time) {
-      const busy = bookings.some(function(item) {
-        return item.date === date && item.time === time;
-      });
-
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = busy ? "slot busy" : "slot";
-      button.textContent = busy ? time + " — Занято" : time;
-
-      if (busy) {
-        button.disabled = true;
-      } else {
-        button.addEventListener("click", function() {
-          document.querySelectorAll(".slot").forEach(function(el) {
-            el.classList.remove("selected");
-          });
-
-          button.classList.add("selected");
-          selectedTime = time;
-
-          document.getElementById("chosenDate").value = date;
-          document.getElementById("chosenTime").value = time;
-
-          submitBtn.disabled = false;
-        });
-      }
-
-      slotsBlock.appendChild(button);
-    });
-
-    if (times.every(function(time) {
-      return bookings.some(function(item) {
-        return item.date === date && item.time === time;
-      });
-    })) {
-      slotMessage.textContent = "На эту дату свободного времени нет.";
+    if (busy.includes(time)) {
+      option.textContent = time + " — занято";
+      option.disabled = true;
     } else {
-      slotMessage.textContent = "Выбери свободное время:";
+      option.textContent = time + " — свободно";
     }
 
-    script.remove();
+    timeSelect.appendChild(option);
+  });
+
+  if (busy.length >= allowed.length) {
+    timeSelect.innerHTML =
+      '<option value="">На эту дату свободного времени нет</option>';
+  }
+}
+
+function loadAvailability() {
+  const date = dateInput.value;
+
+  if (!date) return;
+
+  timeSelect.innerHTML =
+    '<option value="">Загружаем расписание...</option>';
+
+  window.vikoAvailabilityCallback = function(data) {
+    const bookings = Array.isArray(data)
+      ? data
+      : (data.bookings || data.data || []);
+
+    showTimes(bookings);
   };
 
-  script.src = SCRIPT_URL +
-    "?callback=" + callbackName +
-    "&t=" + Date.now();
+  const oldScript = document.getElementById("availabilityScript");
+  if (oldScript) oldScript.remove();
+
+  const script = document.createElement("script");
+  script.id = "availabilityScript";
+  script.src =
+    scriptUrl +
+    "?callback=vikoAvailabilityCallback&date=" +
+    encodeURIComponent(date);
 
   script.onerror = function() {
-    if (finished) return;
-
-    finished = true;
-    clearTimeout(timeout);
-    delete window[callbackName];
-
-    if (currentRequest === requestNumber) {
-      slotMessage.textContent =
-        "Не удалось загрузить расписание. Попробуй обновить страницу.";
-    }
-
-    script.remove();
+    timeSelect.innerHTML =
+      '<option value="">Не удалось загрузить расписание</option>';
   };
 
   document.body.appendChild(script);
 }
 
-dateInput.addEventListener("change", function() {
-  showSlots(dateInput.value);
-});
+dateInput.addEventListener("change", loadAvailability);
 
 
-/* ОТПРАВКА ЗАЯВКИ */
+/* Отправка заявки */
+const bookingForm = document.getElementById("bookingForm");
 
-document.getElementById("bookingForm").addEventListener("submit", function(e) {
-  if (!selectedTime) {
-    e.preventDefault();
-
-    document.getElementById("formMessage").textContent =
-      "Сначала выбери свободное время.";
-
-    return;
-  }
-
-  submitBtn.disabled = true;
-
-  document.getElementById("formMessage").textContent =
-    "Отправляем заявку...";
-
-  const date = dateInput.value;
-
-  document.getElementById("telegramFrame").onload = function() {
-    document.getElementById("formMessage").textContent =
-      "Запрос отправлен. Дождись подтверждения мастера.";
-
-    setTimeout(function() {
-      showSlots(date);
-    }, 2500);
-  };
+bookingForm.addEventListener("submit", function() {
+  statusText.textContent =
+    "Заявка отправляется. Дождись подтверждения мастера ♡";
 });
 </script>
 
 </body>
 </html>
-
-
-
-
-
-
-
-
